@@ -104,3 +104,12 @@ npm start   # http://localhost:3000 で画面を確認（ID admin / パスワー
 npm test    # 自動テスト
 npm run build  # 画面を gas/Index.html にまとめ直す
 ```
+
+## Claude Code で開発するとき
+
+- `CLAUDE.md`：Claude Code が最初に読む、このアプリの説明書（構成・集計ルール・書き方・禁止事項）
+- `.claude/skills/`：よく頼む作業の手順書
+  - `/gas-release`：テスト・ビルドを行い、Apps Script への貼り直し手順をまとめる
+  - `/change-rule`：締め日・休憩・残業などの集計ルールを、影響の説明とテスト付きで変更する
+  - `/claude-md-audit`：CLAUDE.md とスキルが今の中身と合っているかを月1回点検する
+- `.claude/settings.json`：`public/` を編集すると `gas/Index.html` を自動で作り直す設定と、`.env` を読ませない設定
