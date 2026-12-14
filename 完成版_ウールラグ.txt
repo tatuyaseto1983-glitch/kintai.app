@@ -1,0 +1,643 @@
+<!-- wp:html -->
+<style>
+.wr-eyebrow{display:flex!important;align-items:center;gap:10px;font-size:12px!important;letter-spacing:.2em;font-weight:700;color:#438e87!important;margin:0 0 18px!important}
+.wr-eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.wr-toc{background:#f3f4f2;border-radius:12px;padding:24px 28px;margin:8px 0;font-size:14px;line-height:1.7}
+.wr-toc p{margin:0 0 12px!important;font-size:12px!important;letter-spacing:.16em;font-weight:700;color:#625d57!important}
+.wr-toc ol{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;counter-reset:wr}
+.wr-toc li{list-style:none!important;margin:0!important;padding:0!important;counter-increment:wr;display:flex;gap:10px;background:none!important;border:0!important}
+.wr-toc li::before{content:counter(wr,decimal-leading-zero)!important;display:inline!important;position:static!important;width:auto!important;height:auto!important;background:none!important;border:0!important;color:#438e87;font-weight:700;font-size:12px;padding-top:2px}
+.wr-toc a{color:#2a2826!important;text-decoration:none!important;border-bottom:1px solid #dcdcd8}
+.wr-toc a:hover{color:#2c6661!important;border-color:#438e87}
+h2.wr-h{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif!important;font-weight:600!important;font-size:26px!important;line-height:1.55!important;letter-spacing:.05em!important;color:#2a2826!important;text-align:left!important;border:0!important;background:none!important;padding:0!important;margin:96px 0 22px!important;text-wrap:balance;word-break:auto-phrase}
+h2.wr-h::before{content:""!important;display:block!important;position:static!important;width:32px!important;height:2px!important;background:#9a958c!important;border:0!important;margin:0 0 18px!important}
+h2.wr-h::after{content:none!important;display:none!important}
+h3.wr-h3{font-size:18px!important;font-weight:700!important;line-height:1.5!important;color:#2a2826!important;border:0!important;border-left:3px solid #9a958c!important;background:none!important;padding:0 0 0 14px!important;margin:44px 0 14px!important;text-align:left!important}
+h3.wr-h3::before,h3.wr-h3::after{content:none!important;display:none!important}
+[id="tennen"],[id="meritto"],[id="demeritto"],[id="oteire"],[id="koboshita"],[id="shitsumon"],[id="miryoku"],[id="osaka"]{scroll-margin-top:150px}
+.wr-photo{margin:32px 0!important}
+.wr-photo img,.wr-pair img{display:block;width:100%!important;height:auto!important;border-radius:8px}
+.wr-pair{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;margin:32px 0!important}
+.wr-pair>figure.wp-block-image{width:100%!important;height:auto!important;margin:0!important;display:block!important;flex:none!important}
+.wr-pair>figure.wp-block-image img{aspect-ratio:3/2;object-fit:cover}
+.wr-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+.wr-facts div{background:#f3f4f2;border-radius:12px;padding:18px 16px;display:grid;gap:4px;align-content:start}
+.wr-facts small{font-size:11.5px;letter-spacing:.08em;color:#6b6760;font-weight:700}
+.wr-facts b{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:19px;line-height:1.4;color:#2a2826;font-weight:600}
+.wr-facts span{font-size:12.5px;line-height:1.6;color:#4a4540}
+.wr-quote{background:#f3f4f2;border-radius:14px;padding:24px 28px!important;margin:24px 0!important}
+.wr-quote p{margin:0 0 6px!important;font-size:15px;line-height:1.9!important}
+.wr-quote p:last-child{margin:0!important}
+.wr-points{list-style:none!important;margin:20px 0!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wr-points li{list-style:none!important;margin:0!important;padding:16px 18px!important;background:#fff;border:1px solid #e3e1dc;border-radius:12px;display:flex;gap:12px;align-items:baseline;line-height:1.6}
+.wr-points li::before{content:none!important;display:none!important}
+.wr-points b{color:#438e87;font-size:13px;font-weight:700}
+.wr-points span{font-size:14.5px;color:#2a2826}
+.wr-item{display:grid!important;grid-template-columns:42% 1fr;column-gap:28px;align-items:start;border-top:1px solid #e3e1dc;padding:36px 0 8px!important;margin:0!important}
+.wr-item:last-of-type{border-bottom:1px solid #e3e1dc;padding-bottom:32px!important}
+.wr-item>.wp-block-group__inner-container{display:contents!important}
+.wr-item>*,.wr-item>.wp-block-group__inner-container>*{grid-column:2}
+.wr-item .wr-item__img{grid-column:1!important;grid-row:1/span 6;margin:0!important;background:#f7f6f3;border-radius:12px;padding:16px;display:block!important;width:100%!important}
+.wr-item .wr-item__img img{display:block;width:100%!important;height:auto!important;max-height:280px;object-fit:contain;margin:0 auto}
+.wr-item p{font-size:14.5px;line-height:1.9!important;margin:0 0 10px!important}
+.wr-item p.wr-item__sub{font-size:11.5px!important;letter-spacing:.16em;font-weight:700;color:#438e87!important;margin:0 0 4px!important}
+h3.wr-item__name{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif!important;font-size:21px!important;font-weight:600!important;line-height:1.5!important;color:#2a2826!important;border:0!important;background:none!important;padding:0!important;margin:0 0 12px!important;text-align:left!important}
+h3.wr-item__name::before,h3.wr-item__name::after{content:none!important;display:none!important}
+.wr-event{margin:24px 0!important;padding:0!important;border:1px solid #e3e1dc;border-radius:12px;overflow:hidden}
+.wr-event div{display:grid;grid-template-columns:8em 1fr;border-top:1px solid #e3e1dc}
+.wr-event div:first-child{border-top:0}
+.wr-event dt{background:#f3f4f2;padding:14px 18px;font-size:13px;font-weight:700;color:#4a4540;margin:0}
+.wr-event dd{padding:14px 18px;font-size:14px;line-height:1.75;color:#2a2826;margin:0}
+.wr-event__end{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:999px;background:#e8e6e1;color:#625d57;font-size:12px;font-weight:700}
+@media (max-width:767px){
+.wr-toc{padding:20px 18px}
+.wr-toc ol{grid-template-columns:1fr}
+h2.wr-h{font-size:21px!important;margin-top:64px!important}
+.wr-facts{grid-template-columns:1fr 1fr}
+.wr-facts b{font-size:16px}
+.wr-quote{padding:20px 18px!important}
+.wr-pair{gap:10px}
+.wr-points{grid-template-columns:1fr}
+.wr-item{grid-template-columns:1fr;padding:28px 0 4px!important}
+.wr-item>*,.wr-item>.wp-block-group__inner-container>*{grid-column:1}
+.wr-item .wr-item__img{grid-row:auto;margin:0 0 16px!important}
+.wr-item .wr-item__img img{max-height:220px}
+h3.wr-item__name{font-size:19px!important}
+.wr-event div{grid-template-columns:1fr}
+.wr-event dt{padding:10px 16px}
+.wr-event dd{padding:12px 16px}
+}
+.wr-end{margin:64px 0 40px;line-height:1.8;box-sizing:border-box}
+.wr-end *{box-sizing:border-box}
+.wr-end a{text-decoration:none!important;box-shadow:none!important}
+.wr-end p{margin:0!important;padding:0!important}
+.wr-end__box>*{min-width:0;max-width:100%}
+.wr-end__box{background:#3b3a37;color:#fff;border-radius:10px;padding:44px 40px;display:grid;gap:16px;justify-items:start;text-align:left;position:relative;overflow:hidden}
+.wr-end__box::after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:repeating-radial-gradient(circle at center,rgba(255,255,255,.07) 0 1px,transparent 1px 14px);pointer-events:none}
+.wr-end .wr-end__eyebrow{font-size:12px!important;letter-spacing:.2em;font-weight:700;color:#d6c9b1!important;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.wr-end .wr-end__eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.wr-end .wr-end__title{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif!important;font-weight:600!important;font-size:25px!important;line-height:1.55!important;letter-spacing:.06em!important;color:#fff!important;position:relative;z-index:1}
+.wr-end .wr-end__text{font-size:15px;color:rgba(255,255,255,.86)!important;max-width:34em;position:relative;z-index:1}
+.wr-end__cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:6px;position:relative;z-index:1}
+.wr-end .wr-end__card{display:grid;gap:4px;align-content:start;background:#fff;color:#2a2826!important;border-radius:10px;padding:18px 20px;transition:transform .2s}
+.wr-end .wr-end__card--line{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important}
+.wr-end .wr-end__card:hover{transform:translateY(-2px)}
+.wr-end .wr-end__card:focus-visible{outline:3px solid #d6c9b1;outline-offset:2px}
+.wr-end .wr-end__card small{font-size:12px;letter-spacing:.06em;opacity:.75}
+.wr-end .wr-end__card b{font-size:17px;line-height:1.5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wr-end .wr-end__card span{font-size:13px;line-height:1.6;opacity:.85}
+@media (max-width:767px){
+.wr-end__box{padding:32px 20px}
+.wr-end .wr-end__title{font-size:19px!important}
+.wr-end .wr-end__text{font-size:14px}
+.wr-end__cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.wr-end *{transition:none!important}}
+.wr-lead-q{background:#f3f4f2;border-radius:14px;padding:22px 26px!important;margin:22px 0!important;font-size:15px;line-height:2!important;color:#2a2826}
+.wr-facts-label{font-size:12px!important;letter-spacing:.16em;font-weight:700;color:#625d57!important;margin:36px 0 10px!important}
+h3.wr-h3 .wr-n{display:inline-block;font-size:12px;letter-spacing:.08em;color:#438e87;margin-right:10px;vertical-align:2px}
+.wr-photo figcaption{font-size:12.5px!important;color:#6b6760!important;text-align:left!important;margin:8px 0 0!important}
+.wr-pair>figure.wp-block-image img{aspect-ratio:4/3}
+.wr-care{margin:20px 0 8px!important;padding:0!important;border:1px solid #e3e1dc;border-radius:12px;overflow:hidden}
+.wr-care div{display:grid;grid-template-columns:11em 1fr;border-top:1px solid #e3e1dc}
+.wr-care div:first-child{border-top:0}
+.wr-care dt{background:#f3f4f2;padding:13px 18px;font-size:13.5px;font-weight:700;color:#2a2826;margin:0}
+.wr-care dd{padding:13px 18px;font-size:14px;line-height:1.7;color:#2a2826;margin:0}
+.wr-care dd b{color:#2c6661}
+.wr-care-cap{font-size:12px!important;letter-spacing:.16em;font-weight:700;color:#625d57!important;margin:28px 0 0!important}
+ul.wr-check{list-style:none!important;margin:16px 0 20px!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ul.wr-check li{list-style:none!important;margin:0!important;padding:13px 16px 13px 42px!important;background:#fff;border:1px solid #e3e1dc;border-radius:10px;font-size:14.5px;line-height:1.6;position:relative}
+ul.wr-check li::before{content:""!important;position:absolute!important;left:16px!important;top:17px!important;width:12px!important;height:7px!important;border-left:2px solid #438e87!important;border-bottom:2px solid #438e87!important;border-top:0!important;border-right:0!important;background:none!important;transform:rotate(-45deg);border-radius:0!important;display:block!important}
+.wr-ng{border:1px solid #e6d3cc;background:#fbf6f4;border-radius:14px;padding:24px 26px;margin:36px 0 24px}
+.wr-ng p{margin:0 0 12px!important;font-size:12px!important;letter-spacing:.16em;font-weight:700;color:#a0523c!important}
+.wr-ng ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:8px}
+.wr-ng li{list-style:none!important;margin:0!important;padding:0 0 0 28px!important;position:relative;font-size:14.5px;line-height:1.7;color:#2a2826;background:none!important;border:0!important}
+.wr-ng li::before{content:"×"!important;position:absolute!important;left:0!important;top:0!important;width:20px!important;height:20px!important;line-height:20px!important;text-align:center;border-radius:50%!important;background:#a0523c!important;color:#fff!important;font-size:12px!important;font-weight:700;border:0!important;display:block!important}
+.wr-ng li span{font-size:13px;color:#6b6760}
+h3.wr-q{font-size:16.5px!important;font-weight:700!important;line-height:1.6!important;color:#2a2826!important;border:0!important;border-top:1px solid #e3e1dc!important;background:none!important;padding:28px 0 0 44px!important;margin:28px 0 10px!important;text-align:left!important;position:relative}
+h3.wr-q::before{content:"Q"!important;position:absolute!important;left:0!important;top:24px!important;width:30px!important;height:30px!important;line-height:30px!important;text-align:center;border-radius:50%!important;background:#438e87!important;color:#fff!important;font-size:14px!important;font-weight:700;font-family:Georgia,serif;border:0!important;display:block!important;margin:0!important}
+h3.wr-q::after{content:none!important;display:none!important}
+p.wr-a{padding-left:44px!important;position:relative;font-size:15px;line-height:1.95!important}
+p.wr-a::before{content:"A";position:absolute;left:0;top:0;width:30px;height:30px;line-height:28px;text-align:center;border-radius:50%;border:1px solid #9a958c;color:#625d57;font-size:14px;font-weight:700;font-family:Georgia,serif;box-sizing:border-box}
+.wr-compare{width:100%;border-collapse:separate!important;border-spacing:0;margin:24px 0 8px!important;border:1px solid #e3e1dc!important;border-radius:12px;overflow:hidden;font-size:14px;line-height:1.7;table-layout:fixed}
+.wr-compare th,.wr-compare td{border:0!important;border-top:1px solid #e3e1dc!important;padding:12px 14px!important;text-align:left!important;vertical-align:top;background:#fff}
+.wr-compare tr:first-child th,.wr-compare tr:first-child td{border-top:0!important}
+.wr-compare thead th{background:#3b3a37!important;color:#fff!important;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600;font-size:15px}
+.wr-compare thead th:first-child{background:#3b3a37!important}
+.wr-compare tbody th{background:#f3f4f2!important;font-size:13px;font-weight:700;color:#4a4540;width:7.5em}
+.wr-compare col.wr-c1{width:7.5em}
+.wr-link{display:inline-flex;align-items:center;gap:8px;margin:4px 0 0;padding:11px 18px;border-radius:999px;background:#438e87;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important;box-shadow:none!important;transition:background .2s}
+.wr-link:hover{background:#2c6661}
+.wr-link:focus-visible{outline:3px solid #9fc8c3;outline-offset:2px}
+.wr-item .wr-item__img img{max-height:none!important;object-fit:cover!important;aspect-ratio:4/3;border-radius:8px}
+.wr-item .wr-item__img{padding:0!important;background:none!important}
+.wr-item p.wr-item__lead{font-weight:700;color:#2a2826!important;margin:0 0 8px!important}
+.wr-expo{border:2px solid #d6c9b1;background:#faf7f1;border-radius:16px;padding:28px 30px;margin:32px 0 20px}
+.wr-expo__label{font-size:12px!important;letter-spacing:.22em;font-weight:700;color:#9a7b4f!important;margin:0 0 6px!important}
+.wr-expo__title{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif!important;font-size:22px!important;font-weight:600!important;line-height:1.5!important;color:#2a2826!important;margin:0 0 4px!important}
+.wr-expo__date{font-family:Georgia,"Times New Roman",serif;font-size:30px;letter-spacing:.04em;color:#2a2826;margin:10px 0 16px!important;line-height:1.3!important}
+.wr-expo__date span{font-family:inherit;font-size:15px;color:#6b6760;margin-left:4px}
+.wr-expo__date em{font-style:normal;margin:0 10px;color:#9a958c}
+.wr-expo dl{margin:0!important;padding:0!important;border-top:1px dashed #d6c9b1}
+.wr-expo dl div{display:grid;grid-template-columns:5em 1fr;padding:10px 0;border-bottom:1px dashed #d6c9b1}
+.wr-expo dt{font-size:13px;font-weight:700;color:#7a6440;margin:0}
+.wr-expo dd{font-size:14px;line-height:1.75;color:#2a2826;margin:0}
+.wr-voices{list-style:none!important;margin:16px 0!important;padding:0!important;display:grid;gap:8px}
+.wr-voices li{list-style:none!important;margin:0!important;padding:12px 18px!important;background:#f3f4f2;border-radius:10px;font-size:14.5px;line-height:1.6;color:#2a2826}
+.wr-voices li::before{content:none!important;display:none!important}
+@media (max-width:767px){
+.wr-lead-q{padding:18px 18px!important;font-size:14.5px}
+.wr-care div{grid-template-columns:1fr}
+.wr-care dt{padding:9px 16px}
+.wr-care dd{padding:10px 16px}
+ul.wr-check{grid-template-columns:1fr}
+.wr-ng{padding:20px 18px}
+h3.wr-q{padding-left:40px!important;font-size:16px!important}
+p.wr-a{padding-left:40px!important;font-size:14.5px}
+.wr-compare{font-size:13px}
+.wr-compare th,.wr-compare td{padding:10px 10px!important}
+.wr-compare tbody th{width:5.5em}
+.wr-compare col.wr-c1{width:5.5em}
+.wr-expo{padding:22px 18px}
+.wr-expo__title{font-size:19px!important}
+.wr-expo__date{font-size:22px}
+.wr-expo__date span{font-size:13px}
+.wr-expo__date em{margin:0 4px}
+.wr-expo dl div{grid-template-columns:1fr;gap:2px}
+}
+.wr-photo--s{max-width:440px}
+.wr-item .wr-link{justify-self:start;width:auto!important}
+.wr-compare tbody th{width:8em}
+.wr-compare col.wr-c1{width:8em}
+@media (max-width:767px){.wr-photo--s{max-width:none}.wr-compare tbody th,.wr-compare col.wr-c1{width:5.5em}}
+</style>
+<p class="wr-eyebrow">WOOL RUG GUIDE</p>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>リビングやダイニングに敷くラグを選ぶとき、デザインやサイズはもちろん、素材にもこだわりたいという方は多いのではないでしょうか。<br>なかでも、天然素材ならではの温かみと心地よい風合いで人気なのが「ウールラグ」です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"wr-lead-q"} -->
+<p class="wr-lead-q">「ウールのラグは冬しか使えないの？」<br>「天然素材はお手入れが大変そう……」<br>「汚れや抜け毛が気になるけれど、長く使える？」</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>このような疑問をお持ちの方もいらっしゃるかもしれません。<br>ウールは、弾力性や保温性、吸放湿性に優れた天然繊維です。素材の特徴を理解し、適切なお手入れをすることで、長く愛用できるのも魅力のひとつです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>今回は、<strong>ウールラグの特徴やメリット・デメリットをはじめ、普段のお掃除方法、汚れたときの対処法、長く使うためのポイント</strong>まで詳しくご紹介します。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<p class="wr-facts-label">ウールの4つの性質</p>
+<div class="wr-facts">
+<div><small>01</small><b>保温性</b><span>繊維が空気を含み、冬の足元の冷えを和らげる</span></div>
+<div><small>02</small><b>吸放湿性</b><span>湿気を吸い、乾燥すると放出する</span></div>
+<div><small>03</small><b>弾力性</b><span>踏まれても元の形に戻ろうとする</span></div>
+<div><small>04</small><b>汚れにくさ</b><span>繊維の表面に汚れが付きにくい</span></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<nav class="wr-toc" aria-label="目次">
+<p>CONTENTS</p>
+<ol>
+<li><a href="#tennen">ウールラグとは？天然素材ならではの特徴</a></li>
+<li><a href="#meritto">ウールラグの5つのメリット</a></li>
+<li><a href="#demeritto">ウールラグのデメリットと注意点</a></li>
+<li><a href="#oteire">ウールラグの普段のお手入れ方法</a></li>
+<li><a href="#koboshita">飲み物や食べ物をこぼしたとき</a></li>
+<li><a href="#shitsumon">ウールラグについてよくある質問</a></li>
+<li><a href="#miryoku">「ガズニン絨毯」と「ハグみじゅうたん」</a></li>
+<li><a href="#osaka">大阪でウールラグ・手織り絨毯を探すなら</a></li>
+</ol>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:image {"id":26906,"sizeSlug":"large","linkDestination":"none","className":"wr-photo"} -->
+<figure class="wp-block-image size-large wr-photo"><img src="https://leaf-web.com/utile/wp-content/uploads/2026/12/c58800458fd3b26eb5636ca9d0df9a12-1024x576.png" alt="木の床のリビングに敷いた、グリーンのグラデーションのウールラグ" class="wp-image-26906"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"tennen"} -->
+<h2 class="wp-block-heading wr-h" id="tennen">ウールラグとは？<br>天然素材ならではの特徴</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグとは、羊から採れる天然繊維「ウール（羊毛）」を使用したラグのことです。<br>古くから絨毯や衣類など、さまざまな生活用品に使用されてきたウールには、化学繊維とは異なる特徴があります。羊毛の繊維には「クリンプ」と呼ばれる自然な縮れがあり、繊維の間に空気を含みやすい構造をしています。<br>この構造が、ウール特有のふっくらとした弾力や、温かみのある肌触りにつながっています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>また、ウールは空気中の湿気を吸収・放出する性質を持っています。<br>そのため、冬場の足元の冷えを和らげるだけでなく、季節を問わず暮らしに取り入れやすい素材でもあります。<br>ウールラグには、厚手でふっくらとしたものから、細かな織りで比較的薄手に仕上げられたものまで、さまざまな種類があります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>素材だけでなく、織り方や厚みによっても使い心地が変わるため、暮らし方に合った一枚を選ぶことが大切です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none","className":"wr-pair"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped wr-pair"><!-- wp:image {"id":24603,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://leaf-web.com/utile/wp-content/uploads/2023/10/img_thickness1_7.jpg" alt="手織りウールラグの端。厚みと毛足の詰まり具合がわかる" class="wp-image-24603"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":16263,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://leaf-web.com/utile/wp-content/uploads/2019/10/00100lPORTRAIT_00100_BURST20191007123859268_COVER-768x1024.jpg" alt="折りたたんで重ねた、色とりどりのハグみじゅうたん" class="wp-image-16263"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"meritto"} -->
+<h2 class="wp-block-heading wr-h" id="meritto">ウールラグの5つのメリット</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">01</span>冬でも温かく、心地よい肌触り</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグの魅力のひとつが、天然素材ならではの温かさです。<br>羊毛には自然な縮れがあり、繊維の間に空気を含むことで断熱性を発揮します。<br>そのため、寒い季節には床から伝わる冷たさを和らげ、足元を心地よく保ってくれます。<br>特に、床に座ったり寝転んだりして過ごすことの多いリビングでは、ウールならではの柔らかな踏み心地を感じられます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">02</span>湿気を吸収・放出する性質がある</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールは、空気中の湿気を吸収し、周囲が乾燥すると放出する「吸放湿性」を持っています。<br>この性質によって、繊維の周辺の湿度変化を緩やかにする働きが期待できます。<br>ただし、ウールラグ自体が部屋を涼しくするわけではありません。<br>夏場の使い心地は、ラグの厚みや毛足の長さ、室内の温湿度によっても異なります。<br>厚みを抑えたウールラグであれば、季節を問わず比較的取り入れやすいでしょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">03</span>弾力性があり、長く使いやすい</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールの繊維は、自然な縮れと弾力性を持っています。<br>踏んだときの圧力を受けても、ある程度元の形に戻ろうとする性質があるため、適切に使用することで風合いを長く保ちやすい素材です。<br>ただし、家具を長期間同じ場所に置くと、重みで毛足がつぶれることもあります。<br>定期的に家具の位置やラグの向きを変えることで、一部分だけに負担が集中するのを軽減できます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">04</span>汚れが付きにくい性質を持つ</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールの繊維表面には、汚れが付着しにくい性質があります。<br>そのため、普段から掃除機をかけてホコリや細かなゴミを取り除くことで、比較的お手入れをしやすい素材といえます。<br>ただし、決して汚れないわけではありません。<br>コーヒーやジュースなど、色の付いた液体をこぼした場合は、染みになることもあります。<br>汚れを放置せず、早めに対処することが大切です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">05</span>天然素材ならではの風合いと経年変化</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグは、自然な毛並みや柔らかな質感も魅力です。<br>とくに手織りのウールラグは、糸の太さや織り方にわずかな違いが生まれるため、一枚ごとに異なる表情を楽しめます。<br>使い込むことで毛並みが落ち着き、暮らしに馴染んでいく様子も、天然素材ならではの楽しみです。<br>ウォールナットやオークなどの天然木家具とも相性がよく、ナチュラルなインテリアから落ち着いた雰囲気のお部屋まで、幅広く取り入れられます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":26908,"sizeSlug":"large","linkDestination":"none","className":"wr-photo"} -->
+<figure class="wp-block-image size-large wr-photo"><img src="https://leaf-web.com/utile/wp-content/uploads/2026/12/99077cb1578c9970e564d3796656f65c-1024x769.png" alt="薪ストーブのあるリビングで、手織り絨毯に座ってくつろぐ様子" class="wp-image-26908"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"demeritto"} -->
+<h2 class="wp-block-heading wr-h" id="demeritto">ウールラグのデメリットと注意点</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>魅力の多いウールラグですが、購入前に知っておきたい注意点もあります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">01</span>使い始めは「遊び毛」が出ることがある</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグを使い始めた頃に、細かな毛が表面に出てくることがあります。<br>これは「遊び毛」と呼ばれるもので、製造時に残った短い繊維などが、使用するうちに表面へ出てくる現象です。<br>特に毛足の長いラグなどでは、遊び毛が目立つ場合があります。<br>製品によって程度は異なりますが、一般的には日常のお掃除を続けるうちに徐々に落ち着いていきます。<br>ただし、長期間にわたり大量の毛が抜け続ける場合や、部分的に毛が抜けている場合は、販売店へ相談しましょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":26907,"sizeSlug":"large","linkDestination":"none","className":"wr-photo wr-photo--s"} -->
+<figure class="wp-block-image size-large wr-photo wr-photo--s"><img src="https://leaf-web.com/utile/wp-content/uploads/2026/12/7f1c6d132eb6d72ac70083df8435230b-1024x740.png" alt="ウールラグの表面に出た遊び毛" class="wp-image-26907"/><figcaption class="wp-element-caption">▲ 使い始めに出やすい「遊び毛」</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">02</span>湿気や長時間の水濡れに注意</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールは湿気を吸収・放出する素材ですが、長時間濡れたままにするのは避けたいところです。<br>湿った状態が続くと、カビやにおいの原因になる場合があります。<br>特に、湿気の多い時期や、通気性の悪い場所で使用する場合は注意が必要です。<br>定期的にラグの裏側を確認し、風通しをよくすることを心がけましょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">03</span>虫食いに注意する</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールは天然の動物性繊維のため、衣類と同様に虫食いが発生する場合があります。<br>特に、家具の下など掃除が行き届きにくい場所や、長期間動かしていないラグは注意が必要です。<br>定期的に掃除機をかけ、裏側や家具の下も確認することが予防につながります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">04</span>自宅で丸洗いできないものが多い</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグは、製品によって洗濯方法が異なります。<br>特に手織り絨毯の場合、家庭で大量の水を使って洗うと、縮みや色落ち、型崩れが生じるおそれがあります。<br>自己判断で洗濯機に入れたり、水をかけて丸洗いしたりするのは避け、必ず製品の取扱説明書を確認しましょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"oteire"} -->
+<h2 class="wp-block-heading wr-h" id="oteire">ウールラグの普段のお手入れ方法</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグを長く使うために、最も大切なのが日常のお手入れです。<br>難しい作業は必要ありませんが、いくつかのポイントを押さえておきましょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<p class="wr-care-cap">お手入れの目安</p>
+<dl class="wr-care">
+<div><dt>掃除機</dt><dd><b>週1回</b>程度。よく使う場所は回数を増やす</dd></div>
+<div><dt>裏側・床の掃除</dt><dd><b>数か月に1回</b>。ラグをめくって湿気もチェック</dd></div>
+<div><dt>ラグの向きを変える</dt><dd><b>数か月に1回</b>。摩耗や日焼けの偏りを防ぐ</dd></div>
+<div><dt>風通し</dt><dd>梅雨や湿気の多い季節は<b>こまめに</b>。直射日光は避けて日陰で</dd></div>
+</dl>
+<!-- /wp:html -->
+
+<!-- wp:image {"id":26909,"sizeSlug":"large","linkDestination":"none","className":"wr-photo"} -->
+<figure class="wp-block-image size-large wr-photo"><img src="https://leaf-web.com/utile/wp-content/uploads/2026/12/cf1a420be51465282b11bb4dd29e3b9b-1024x768.png" alt="ウールラグの普段のお手入れ4つ。掃除機、裏側の掃除、ラグの向きを変える、湿気をためない" class="wp-image-26909"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">01</span>掃除機は優しくかける</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>普段のお手入れは、掃除機でホコリや細かなゴミを取り除くことが基本です。<br>週に1回程度を目安に、使用頻度が高い場所では汚れ具合に応じて回数を増やしましょう。<br>掃除機をかけるときは、次の点に注意してください。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"wr-check"} -->
+<ul class="wp-block-list wr-check"><!-- wp:list-item -->
+<li>毛並みに沿って優しくかける</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>強い回転ブラシは避け、吸引を中心に掃除する</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>フリンジ（房）の部分を掃除機で強く吸い込まない</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>同じ場所を何度も強く擦らない</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>特に、回転ブラシ付きの掃除機は毛足を傷めたり、毛羽立ちの原因になったりする場合があります。<br>ブラシの回転を停止するか、適したヘッドに交換して使用すると安心です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">02</span>定期的に裏側も掃除する</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ラグの表面だけでなく、裏側や床との間にもホコリがたまることがあります。<br>数か月に一度を目安にラグをめくり、裏面や床の掃除を行いましょう。<br>また、湿気がこもっていないか確認することも大切です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">03</span>ラグの向きを変える</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ラグの同じ場所だけを歩いたり、家具の脚が当たり続けたりすると、一部分だけ摩耗が進むことがあります。<br>数か月に一度、ラグの向きを変えることで、摩耗や日焼けの偏りを軽減できます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">04</span>湿気をためないようにする</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>梅雨や湿気の多い季節には、定期的にラグをめくって風を通しましょう。<br>床面まで十分に乾燥した状態を保つことが大切です。<br>また、直射日光に長時間当てると色あせにつながる場合があるため、風通しのよい日陰で換気するのがおすすめです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"koboshita"} -->
+<h2 class="wp-block-heading wr-h" id="koboshita">飲み物や食べ物をこぼした場合のお手入れ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグを使ううえで、気になるのが飲み物や食べ物による汚れです。<br>特にリビングやダイニングでは、うっかりコーヒーやジュースをこぼしてしまうこともあります。<br>そんなときは、慌てて擦らず、落ち着いて対処することが大切です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":26910,"sizeSlug":"large","linkDestination":"none","className":"wr-photo"} -->
+<figure class="wp-block-image size-large wr-photo"><img src="https://leaf-web.com/utile/wp-content/uploads/2026/12/b886bb54b621cbee430abf232c062893-1024x768.png" alt="飲み物などをこぼしたときの対処4つ。水分を吸い取る、残った汚れを押さえる、洗剤は慎重に、ペットの粗相は専門業者へ" class="wp-image-26910"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">01</span>まずは水分を吸い取る</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>飲み物をこぼした場合は、乾いた白いタオルやキッチンペーパーを使い、できるだけ早く水分を吸い取ります。<br>このとき、強く擦るのは避けましょう。<br>擦ることで汚れが広がったり、毛足を傷めたりするおそれがあります。<br>汚れの外側から中心へ向かって、優しく押さえるように水分を取り除きます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">02</span>汚れが残っている場合</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>製品の取扱説明書で水拭きが認められている場合は、目立たない場所で色落ちしないか確認したうえで、少量の水を含ませた白い布で優しく押さえます。<br>ただし、水を使いすぎないよう注意してください。<br>ガズニンなどの手織り絨毯では、染料や製法によって水への反応が異なるため、不明な場合は販売店や専門業者に確認するのが安心です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">03</span>洗剤の使用は慎重に</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>一般的な家庭用洗剤の中には、ウールの繊維や染色に適さないものがあります。<br>特に、塩素系漂白剤や強いアルカリ性洗剤の使用は避けてください。<br>汚れが落ちない場合でも、洗剤を何種類も試すのではなく、ウール製絨毯に対応した専門のクリーニング業者へ相談することをおすすめします。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3"><span class="wr-n">04</span>ペットの粗相や頑固な汚れは専門業者へ</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ペットの尿や広範囲に広がった汚れ、時間が経った染みなどは、家庭で完全に取り除くことが難しい場合があります。<br>無理に洗うと、色落ちやにおいの残留につながる可能性もあります。<br>水分をできるだけ吸い取り、早めに専門業者へ相談しましょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="wr-ng">
+<p>こぼしたときに避けたいこと</p>
+<ul>
+<li>ゴシゴシ擦る<br><span>汚れが広がり、毛足も傷みます</span></li>
+<li>水をたっぷり使う・丸洗いする<br><span>縮みや色落ち、カビの原因になります</span></li>
+<li>塩素系漂白剤・強いアルカリ性洗剤を使う<br><span>ウールの繊維や染色を傷めます</span></li>
+<li>洗剤を何種類も試す<br><span>落ちないときは専門業者へ相談を</span></li>
+</ul>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"shitsumon"} -->
+<h2 class="wp-block-heading wr-h" id="shitsumon">ウールラグについてよくある質問</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3,"className":"wr-q"} -->
+<h3 class="wp-block-heading wr-q">ウールラグは夏でも使えますか？</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"wr-a"} -->
+<p class="wr-a">はい。ウールラグは冬だけでなく、夏にも使用できます。<br>ウールには吸放湿性があり、比較的薄手のラグであれば、一年を通して取り入れやすい素材です。<br>ただし、毛足の長い厚手のものは、夏場に暑く感じる場合もあります。<br>一年中使いたい場合は、厚みや織り方にも注目して選ぶとよいでしょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-q"} -->
+<h3 class="wp-block-heading wr-q">ウールラグは床暖房やホットカーペットに使えますか？</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"wr-a"} -->
+<p class="wr-a">製品によって対応が異なります。<br>ウール自体は熱に対して比較的安定した性質を持っていますが、ラグの裏地や接着剤などによっては、床暖房に適さない場合があります。<br>使用前に、ラグと床暖房機器の両方の取扱説明書を確認してください。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-q"} -->
+<h3 class="wp-block-heading wr-q">ウールラグは何年くらい使えますか？</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"wr-a"} -->
+<p class="wr-a">使用年数は、ウールの品質や織り方、使用環境、お手入れの状況によって大きく異なります。<br>日常的に掃除を行い、湿気や強い摩擦を避けながら使うことで、長期間愛用できるものもあります。<br>長く使いたい場合は、価格だけでなく、素材や織りの品質を確認することも大切です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-q"} -->
+<h3 class="wp-block-heading wr-q">遊び毛が出なくなれば、掃除機はかけなくても大丈夫ですか？</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"wr-a"} -->
+<p class="wr-a">遊び毛が落ち着いたあとも、定期的な掃除機掛けは必要です。ホコリや砂などが繊維の間にたまると、摩擦によって毛足を傷める原因になります。<br>見た目がきれいでも、普段から優しく掃除機をかけることを心がけましょう。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"miryoku"} -->
+<h2 class="wp-block-heading wr-h" id="miryoku">天然ウールの魅力を楽しめる<br>「ガズニン絨毯」と「ハグみじゅうたん」</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ここまでウールラグの特徴やお手入れ方法をご紹介してきましたが、天然ウールならではの心地よさを楽しみたい方に、ぜひ知っていただきたいのが「ガズニン絨毯」と「ハグみじゅうたん」です。<br>どちらも天然ウールを使用し、職人の手仕事によって丁寧につくられた絨毯ですが、色彩やデザイン、風合いにはそれぞれ異なる魅力があります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<table class="wr-compare">
+<colgroup><col class="wr-c1"><col><col></colgroup>
+<thead><tr><th></th><th>ガズニン絨毯</th><th>ハグみじゅうたん</th></tr></thead>
+<tbody>
+<tr><th>色・柄</th><td>鮮やかな色彩と繊細な文様</td><td>四季や自然をイメージした、柔らかな色合いとグラデーション</td></tr>
+<tr><th>つくり</th><td>比較的薄手で、密度のある織り</td><td>織り方や肌触りの異なるシリーズから選べる</td></tr>
+<tr><th>合う空間</th><td>リビング・ダイニング・玄関など</td><td>ナチュラルなインテリア、シンプルで落ち着いた空間</td></tr>
+<tr><th>向いている方</th><td>色やデザインにもこだわりたい方</td><td>やさしい色合いや自然な風合いを大切にしたい方</td></tr>
+</tbody>
+</table>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"wr-item","layout":{"type":"default"}} -->
+<div class="wp-block-group wr-item"><!-- wp:image {"id":26875,"sizeSlug":"large","linkDestination":"none","className":"wr-item__img"} -->
+<figure class="wp-block-image size-large wr-item__img"><img src="https://leaf-web.com/utile/wp-content/uploads/2026/11/ae0010d7b7a1a611e4ecb9c44565e427-edited-1024x768.jpg" alt="紺地に草花文様のガズニン絨毯と、水色のガズニン絨毯" class="wp-image-26875"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"wr-item__sub"} -->
+<p class="wr-item__sub">鮮やかな色彩と美しい文様</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-item__name"} -->
+<h3 class="wp-block-heading wr-item__name">ガズニン絨毯</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>アフガニスタンのガーズニ地方で生まれた手織り絨毯です。<br>天然ウールを使用し、比較的薄手でありながら、密度のある織りと弾力性を備えているのが特徴です。<br>鮮やかな色彩や繊細な文様、一枚一枚異なる表情も大きな魅力です。<br>ウォールナットやオークなどの天然木家具とも相性がよく、リビングはもちろん、ダイニングや玄関など、さまざまな空間に取り入れられます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<a class="wr-link" href="https://leaf-web.com/utile/column/26419/">特徴・価格・選び方を読む →</a>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"wr-item","layout":{"type":"default"}} -->
+<div class="wp-block-group wr-item"><!-- wp:image {"id":22357,"sizeSlug":"full","linkDestination":"none","className":"wr-item__img"} -->
+<figure class="wp-block-image size-full wr-item__img"><img src="https://leaf-web.com/utile/wp-content/uploads/2022/09/LR168C.jpg" alt="ソファのあるリビングに敷いた、ベージュの縁取りのハグみじゅうたん" class="wp-image-22357"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"wr-item__sub"} -->
+<p class="wr-item__sub">やさしい色合いと心地よい肌触り</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"wr-item__name"} -->
+<h3 class="wp-block-heading wr-item__name">ハグみじゅうたん</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>天然ウールを使用し、職人の手仕事によって丁寧につくられた絨毯です。<br>日本の四季や自然をイメージした、柔らかな色合いや美しいグラデーションが特徴で、ナチュラルなインテリアにもよく馴染みます。<br>織り方や肌触りの異なるさまざまなシリーズがあり、暮らし方や好みに合わせて選べるのも魅力です。<br>無垢材の家具や自然素材を取り入れた空間とも相性がよく、シンプルで落ち着いたインテリアを好む方にもおすすめです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<a class="wr-link" href="https://leaf-web.com/utile/column/15846/">特徴や種類を読む →</a>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3,"className":"wr-h3"} -->
+<h3 class="wp-block-heading wr-h3">暮らしに合ったお気に入りの一枚を</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ガズニン絨毯とハグみじゅうたんは、それぞれ異なる個性を持っています。<br>色鮮やかな文様を楽しみたい方にはガズニン絨毯、柔らかな色合いや自然な風合いを大切にしたい方にはハグみじゅうたんなど、お部屋の雰囲気や好みに合わせて選ぶことができます。<br>どちらも天然ウールの魅力を感じられる絨毯だからこそ、実際に見て、触れて、肌触りや色合いの違いを確かめながら選んでいただきたいと思います。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"wr-h","anchor":"osaka"} -->
+<h2 class="wp-block-heading wr-h" id="osaka">大阪でウールラグ・手織り絨毯を<br>お探しならLEAF VILLAGEへ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ウールラグは、天然素材ならではの心地よい肌触りと、長く使い続けられる魅力を持った敷物です。<br>しかし、厚みや織り方によって踏み心地が異なるため、写真だけで選ぶのは難しいこともあります。<br>大阪狭山市のLEAF VILLAGEでは、天然ウールを使用したガズニン絨毯やハグみじゅうたんなどの手織り絨毯を取り扱っています。<br>ショールームでは、ウォールナットやオークなどの天然木家具との組み合わせもご提案しています。<br>ラグのサイズや色選び、家具とのコーディネートについてもお気軽にご相談ください。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":16261,"sizeSlug":"large","linkDestination":"none","className":"wr-photo"} -->
+<figure class="wp-block-image size-large wr-photo"><img src="https://leaf-web.com/utile/wp-content/uploads/2019/10/00100lPORTRAIT_00100_BURST20191007124132788_COVER-1024x768.jpg" alt="羊のスツールと、床に並べたハグみじゅうたん" class="wp-image-16261"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:html -->
+<div class="wr-expo">
+<p class="wr-expo__label">EXHIBITION 2027</p>
+<p class="wr-expo__title">ガズニン絨毯＆ハグみじゅうたん展</p>
+<p class="wr-expo__date">2.20<span>SAT</span><em>—</em>2.28<span>SUN</span></p>
+<dl>
+<div><dt>会期</dt><dd>2027年2月20日（土）～2月28日（日）</dd></div>
+<div><dt>営業時間</dt><dd>10:00～18:00</dd></div>
+<div><dt>定休日</dt><dd>水曜日・木曜日<br>（会期中は2月24日（水）・25日（木）がお休みです）</dd></div>
+<div><dt>会場</dt><dd>LEAF VILLAGE 大阪狭山ショールーム<br>大阪府大阪狭山市茱萸木6丁目1946番</dd></div>
+<div><dt>内容</dt><dd>天然ウールの風合いや、手織りならではの色彩・デザインを、実際に見て触れて比べられます</dd></div>
+</dl>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>LEAF VILLAGEでは、2027年2月20日（土）～2月28日（日）の期間、ガズニン絨毯＆ハグみじゅうたん展を開催予定です。<br>こんな方は、ぜひこの機会にお立ち寄りください。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"wr-voices"} -->
+<ul class="wp-block-list wr-voices"><!-- wp:list-item -->
+<li>ウールラグを探しているけれど、どんなものがいいか分からない</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>手織り絨毯の肌触りを確かめてみたい</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>長く愛用できるお気に入りの一枚を見つけたい</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>皆さまのご来店を心よりお待ちしております。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="wr-end">
+<div class="wr-end__box">
+<p class="wr-end__eyebrow">LEAF VILLAGE SHOWROOM</p>
+<p class="wr-end__title">ウールの踏み心地は、<br>足元で確かめてください。</p>
+<p class="wr-end__text">ガズニン絨毯やハグみじゅうたんを、天然木の家具と合わせてご覧いただけます。サイズや色選びのご相談もお気軽にどうぞ。</p>
+<div class="wr-end__cols">
+<a class="wr-end__card" href="https://leaf-web.com/utile/reservation/"><small>ショールームで見る</small><b>来店予約 <span aria-hidden="true">→</span></b><span>実物の色や肌触りを確かめる</span></a>
+<a class="wr-end__card wr-end__card--line" href="https://leaf-web.com/contact"><small>まずは相談したい</small><b>お問い合わせ <span aria-hidden="true">→</span></b><span>サイズや在庫のご質問など</span></a>
+</div>
+</div>
+</div>
+<!-- /wp:html -->
